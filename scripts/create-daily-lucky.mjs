@@ -92,7 +92,7 @@ async function createIssue({ token, repository, title, body }) {
 
   const payload = await response.json();
   if (!response.ok) {
-    throw new Error(`GitHub Issue 생성 실패 (${response.status}): ${JSON.stringify(payload)`);
+    throw new Error(`GitHub Issue 생성 실패 (${response.status}): ${JSON.stringify(payload)}`);
   }
   return payload;
 }
