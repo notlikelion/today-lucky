@@ -1,0 +1,38 @@
+name: 오늘의 운세 생성
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: today-lucky-manual
+  cancel-in-progress: false
+
+jobs:
+  create-daily-lucky:
+    name: 운세 생성 및 GitHub Issue 등록
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Node.js 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 로또 번호 로직 테스트
+        run: node --test
+
+      - name: 오늘의 운세 생성 및 Issue 등록
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_PROMPT: ${{ vars.GEMINI_PROMPT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/create-daily-lucky.mjs
